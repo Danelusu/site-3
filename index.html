@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.N.S. GAMES S.R.L. | Premium Hobby, Sporting & Retail Trade</title>
+    <meta name="description" content="Leading retailer of sporting goods, hobbies, and tabletop games in Bucuresti, Romania. Discover our physical stores and digital mobile app.">
+    <style>
+        /* DESIGN SYSTEM: SOFT POP / PLAYFUL RETAIL */
+        :root {
+            --color-navy: #1E1B4B;      /* Deep Midnight Blue for text */
+            --color-coral: #FF6B6B;     /* Vibrant Coral for buttons/accents */
+            --color-mint: #10B981;      /* Fresh Mint Green */
+            --color-lavender: #F3F0FF;  /* Soft Lavender Background */
+            --color-white: #FFFFFF;
+            --color-gray: #6B7280;
+            --font-main: 'Nunito', 'Segoe UI Rounded', -apple-system, sans-serif;
+            --radius-pill: 50px;
+            --radius-card: 24px;
+            --shadow-soft: 0 20px 40px rgba(30, 27, 75, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-navy);
+            background-color: var(--color-lavender);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. FLOATING NAVIGATION */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 5%;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 15px 30px;
+            border-radius: var(--radius-pill);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--color-coral), #FFA07A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-gray);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--color-coral); }
+
+        /* 2. HERO SECTION WITH FLOATING BLOBS */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 50px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* CSS Abstract Shapes */
+        .blob-1 {
+            position: absolute; top: -10%; left: -5%;
+            width: 400px; height: 400px;
+            background: var(--color-coral);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(80px); opacity: 0.2;
+            animation: morph 8s ease-in-out infinite both alternate;
+            z-index: -1;
+        }
+        .blob-2 {
+            position: absolute; bottom: 10%; right: -10%;
+            width: 500px; height: 500px;
+            background: var(--color-mint);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            filter: blur(100px); opacity: 0.2;
+            animation: morph 10s ease-in-out infinite both alternate-reverse;
+            z-index: -1;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            background: white;
+            color: var(--color-mint);
+            padding: 10px 25px;
+            border-radius: var(--radius-pill);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        header h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1.5px;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--color-gray);
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--color-coral);
+            color: white;
+            padding: 18px 45px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.4);
+        }
+
+        /* 3. ABOUT & RETAIL SECTORS */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 2px solid white;
+            padding: 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            width: 60px; height: 60px;
+            background: var(--color-white);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            color: var(--color-navy);
+            font-weight: 900;
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+        }
+
+        /* 4. APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) */
+        .app-promo-container {
+            background: var(--color-white);
+            border-radius: 40px;
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            box-shadow: var(--shadow-soft);
+            margin: 60px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-promo-container::after {
+            content: '';
+            position: absolute;
+            top: -50px; right: -50px;
+            width: 300px; height: 300px;
+            background: var(--color-lavender);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .app-text { position: relative; z-index: 1; }
+        
+        .app-text h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature-list li::before {
+            content: '●';
+            color: var(--color-mint);
+            font-size: 1.5rem;
+        }
+
+        /* CSS Phone Mockup */
+        .phone-mockup {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            background: var(--color-white);
+            border-radius: 40px;
+            border: 12px solid var(--color-navy);
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 30px 60px rgba(30, 27, 75, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 25px;
+            background: var(--color-navy);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .phone-screen {
+            padding: 60px 20px 20px;
+            background: var(--color-lavender);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ui-card {
+            background: var(--color-white);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .ui-barcode {
+            height: 60px;
+            background: repeating-linear-gradient(90deg, var(--color-navy) 0, var(--color-navy) 4px, transparent 4px, transparent 8px, var(--color-navy) 8px, var(--color-navy) 14px, transparent 14px, transparent 18px);
+            margin-top: 15px;
+            opacity: 0.8;
+            border-radius: 4px;
+        }
+
+        .ui-btn {
+            background: var(--color-coral);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: var(--radius-pill);
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        /* 5. DATA & CONTACT (EXACT D&B MATCH) */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .data-list {
+            list-style: none;
+        }
+
+        .data-list li {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 2px solid white;
+        }
+
+        .data-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--color-coral);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        form {
+            background: var(--color-white);
+            padding: 40px;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border: 2px solid #E5E7EB;
+            border-radius: 16px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            background: var(--color-lavender);
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-mint);
+            background: var(--color-white);
+        }
+
+        .btn-submit {
+            background: var(--color-navy);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover { background: var(--color-mint); }
+
+        /* 6. FOOTER */
+        footer {
+            background: var(--color-navy);
+            color: white;
+            padding: 80px 5% 40px;
+            margin-top: 60px;
+            border-top-left-radius: 60px;
+            border-top-right-radius: 60px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--color-mint);
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: #9CA3AF;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--color-coral); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #6B7280;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .app-promo-container, .data-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-circle">V</div>
+            V.N.S. GAMES
+        </div>
+        <div class="nav-links">
+            <a href="#about">Corporate Profile</a>
+            <a href="#retail">Retail Stores</a>
+            <a href="#app">Hobby Hub App</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="hero-content">
+            <div class="hero-pill">Premium Retail & Hobby Goods</div>
+            <h1>Your Ultimate Retail & Hobby Destination.</h1>
+            <p>From sporting goods and musical instruments to tabletop board games and literature. V.N.S. GAMES S.R.L. is Romania's premier miscellaneous retailer, bridging physical stores with a seamless mobile shopping experience.</p>
+            <a href="#app" class="btn-primary">Get the Mobile App</a>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <h2 class="section-title">Retail Operations</h2>
+        <div class="card-grid">
+            <div class="glass-card">
+                <div class="card-icon">🎯</div>
+                <h3>Sporting Goods & Hobbies</h3>
+                <p style="color: var(--color-gray);">Extensive retail catalogs featuring high-quality sporting equipment, active lifestyle gear, and specialized hobbyist materials for all ages.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">🎲</div>
+                <h3>Tabletop Games & Books</h3>
+                <p style="color: var(--color-gray);">Staying true to our "GAMES" heritage, we retail a vast collection of tabletop board games, educational books, and interactive entertainment merchandise.</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">🎸</div>
+                <h3>Musical Instruments</h3>
+                <p style="color: var(--color-gray);">Operating specialized departments for musical instruments, catering to both beginners and professional musicians across our retail network.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo-container">
+            <div class="app-text">
+                <div class="hero-pill" style="background: var(--color-lavender); margin-bottom: 15px;">Google Play Publisher</div>
+                <h2>VNS Hobby Hub App</h2>
+                <p style="font-size: 1.1rem; color: var(--color-gray);">To enhance the shopping experience in our physical stores and online, <strong>V.N.S. GAMES S.R.L. has published the official VNS Hobby Hub application.</strong></p>
+                <p style="font-size: 1.1rem; color: var(--color-gray); margin-top: 15px;">The app replaces physical loyalty cards and serves as your digital companion while navigating our retail aisles.</p>
+                
+                <ul class="feature-list">
+                    <li>Scan in-store barcodes to read game rules or product specs.</li>
+                    <li>Digital Loyalty Card: earn points on every retail purchase.</li>
+                    <li>E-Commerce: Order sporting goods and books for home delivery.</li>
+                    <li>Push notifications for store events and new product arrivals.</li>
+                </ul>
+            </div>
+            
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <h3 style="text-align: center; margin-bottom: 10px;">VNS Hobby Hub</h3>
+                    
+                    <div class="ui-card">
+                        <div style="font-size: 0.8rem; color: var(--color-gray); text-transform: uppercase;">Digital Member Pass</div>
+                        <div style="font-weight: 900; font-size: 1.2rem;">2,450 Points</div>
+                        <div class="ui-barcode"></div>
+                    </div>
+
+                    <div class="ui-card" style="margin-top: 10px; display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 40px; height: 40px; background: var(--color-lavender); border-radius: 10px; display: flex; align-items: center; justify-content: center;">📷</div>
+                        <div>
+                            <div style="font-weight: bold; font-size: 0.9rem;">Barcode Scanner</div>
+                            <div style="font-size: 0.75rem; color: var(--color-gray);">Scan in-store items</div>
+                        </div>
+                    </div>
+
+                    <div class="ui-btn">Shop Online</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Corporate Registry & Contact</h2>
+        <div class="data-grid">
+            
+            <div>
+                <ul class="data-list">
+                    <li>
+                        <span class="data-label">Legal Entity Name</span>
+                        <span class="data-value">V.N.S. GAMES S.R.L.</span>
+                    </li>
+                    <li>
+                        <span class="data-label">Industry Classification</span>
+                        <span class="data-value" style="font-size: 0.95rem;">
+                            Other Miscellaneous Retailers<br>
+                            Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneous Retailers<br>
+                            Retail Trade<br>
+                            Miscellaneous retail stores, nec
+                        </span>
+                    </li>
+                    <li>
+                        <span class="data-label">Registered Address</span>
+                        <span class="data-value" style="font-size: 0.95rem;">
+                            STR. RASCOALA 1907 NR. 8 CAMERA 1 BL. 13 SC. 1 ET. 3 AP. 20<br>
+                            SECTORUL 2 Bucuresti, Bucuresti<br>
+                            Romania
+                        </span>
+                    </li>
+                    <li>
+                        <span class="data-label">Official App Support Email</span>
+                        <span class="data-value" style="color: var(--color-coral);">info@vnsgames.cloud</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <form onsubmit="event.preventDefault();">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Get in Touch</h3>
+                    <input type="text" placeholder="Full Name / Loyalty ID" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea placeholder="Describe your inquiry (e.g., product availability, app issue, wholesale)..." rows="4" required></textarea>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 20px;">
+                    <div class="logo-circle" style="width: 24px; height: 24px; font-size: 0.8rem;">V</div>
+                    V.N.S. GAMES S.R.L.
+                </div>
+                <p>Bringing joy, sport, and creativity to Romania through exceptional retail trade and modern digital experiences.</p>
+            </div>
+            <div class="footer-col">
+                <h4>App Developer Policies</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Profile</a></li>
+                    <li><a href="#">Report App Bug / Scanner Issue</a></li>
+                    <li><a href="#" style="color: white; font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">App Permissions (Camera/Location)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Terms of Service (Retail & App)</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Return & Refund Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 V.N.S. GAMES S.R.L. Registered in Romania. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
